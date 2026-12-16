@@ -3,9 +3,6 @@ name: Keepalive scheduled workflows
 # public リポジトリでは 60 日間アクティビティが無いと定期実行が自動で無効化されるため、
 # 定期的に enable API を叩いて無効化を回避する
 on:
-  push:
-    branches:
-      - nakayama/fix-workflow # 動作確認用、マージ前に削除する
   schedule:
     - cron: '11 4 1 * *' # 毎月 1 日、午前 4 時 11 分 (UTC)
   workflow_dispatch:
