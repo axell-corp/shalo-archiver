@@ -21,7 +21,7 @@ jobs:
         # このワークフロー自体も定期実行のため、無効化されないよう対象に含める
         run: |
           for workflow in build.yml keepalive.yml; do
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/enable"
+            gh api -i --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/enable"
           done
         env:
           GH_TOKEN: ${{ github.token }}
